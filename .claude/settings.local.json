@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git ls-remote:*)",
+      "Bash(cp:*)",
+      "Bash(chrome-cdp:*)",
+      "Bash(ipc:*)",
+      "Bash(*cdp.mjs*)",
+      "Bash(curl*localhost*)",
+      "Bash(ls ~/.tinyclaw/ipc*)",
+      "Bash(cat ~/.tinyclaw/ipc*)",
+      "Bash(mkdir*~/.tinyclaw/ipc*)",
+      "Bash(pnpm run:*)",
+      "Bash(cd:*)",
+      "Bash(tsc:*)",
+      "Bash(kill:*)",
+      "Bash(echo:*)",
+      "Bash(git status:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

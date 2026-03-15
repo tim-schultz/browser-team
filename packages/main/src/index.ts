@@ -21,6 +21,7 @@ import {
     recoverStaleMessages, pruneAckedResponses, pruneCompletedMessages,
     closeQueueDb, queueEvents,
     insertAgentMessage,
+    startIpc, stopIpc,
 } from '@tinyclaw/core';
 import { startApiServer } from '@tinyclaw/server';
 import {
@@ -237,6 +238,9 @@ const maintenanceInterval = setInterval(() => {
     pruneCompletedMessages();
 }, 60 * 1000);
 
+// Start IPC inbox polling
+startIpc();
+
 // Load plugins
 (async () => {
     await loadPlugins();
@@ -251,6 +255,7 @@ function shutdown(): void {
     log('INFO', 'Shutting down queue processor...');
     clearInterval(pollInterval);
     clearInterval(maintenanceInterval);
+    stopIpc();
     apiServer.close();
     closeQueueDb();
     process.exit(0);
